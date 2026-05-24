@@ -6,9 +6,9 @@
   // "compatibility_flags": [
   //   "nodejs_compat"
   // ],
-  "vars": {
-    "ALLOWED_ORIGINS": "https://godwit-frontend.kaustubhsharma999.workers.dev"
-  },
+  // "vars": {
+  //   "MY_VAR": "my-variable"
+  // },
   // "kv_namespaces": [
   //   {
   //     "binding": "MY_KV_NAMESPACE",
