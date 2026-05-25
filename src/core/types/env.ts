@@ -4,8 +4,10 @@ import type { LLMService } from "@/services/llm/openai";
 export type AppEnv = {
   Bindings: {
     PG_DATABASE_URL: string;
-    CLERK_SECRET_KEY: string;
-    CLERK_PUBLISHABLE_KEY: string;
+    BETTER_AUTH_SECRET: string;
+    BETTER_AUTH_URL: string;
+    GOOGLE_CLIENT_ID: string;
+    GOOGLE_CLIENT_SECRET: string;
     OPENAI_API_KEY: string;
     ALLOWED_ORIGINS?: string;
   };

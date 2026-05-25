@@ -4,6 +4,7 @@ import { userProfiles, genderEnum, activityLevelEnum, goalEnum } from "./user-pr
 import { logs } from "./logs";
 import { meals } from "./meals";
 import { mealItems } from "./meal-items";
+import { baUser, baSession, baAccount, baVerification } from "./auth";
 
 export const schema = {
   meta,
@@ -15,4 +16,8 @@ export const schema = {
   logs,
   meals,
   mealItems,
+  baUser,
+  baSession,
+  baAccount,
+  baVerification,
 };

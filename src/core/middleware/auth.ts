@@ -1,7 +1,7 @@
-import { createClerkClient } from "@clerk/backend";
 import type { MiddlewareHandler } from "hono";
 import { createErrorEnvelope } from "@/core/types/response";
 import type { AppEnv } from "@/core/types/env";
+import { getAuth } from "@/auth";
 
 const unauthorized = (c: Parameters<MiddlewareHandler<AppEnv>>[0]) =>
   c.json(
@@ -10,18 +10,11 @@ const unauthorized = (c: Parameters<MiddlewareHandler<AppEnv>>[0]) =>
   );
 
 export const authMiddleware: MiddlewareHandler<AppEnv> = async (c, next) => {
-  const clerkClient = createClerkClient({
-    secretKey: c.env.CLERK_SECRET_KEY,
-    publishableKey: c.env.CLERK_PUBLISHABLE_KEY,
-  });
+  const auth = getAuth(c.env);
+  const session = await auth.api.getSession({ headers: c.req.raw.headers });
 
-  const { isAuthenticated, toAuth } = await clerkClient.authenticateRequest(c.req.raw);
+  if (!session?.user) return unauthorized(c);
 
-  if (!isAuthenticated) return unauthorized(c);
-
-  const auth = toAuth();
-  if (!auth?.userId) return unauthorized(c);
-
-  c.set("userId", auth.userId);
+  c.set("userId", session.user.id);
   await next();
 };
